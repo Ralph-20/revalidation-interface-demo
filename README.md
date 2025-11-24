@@ -51,7 +51,7 @@ Reference implementation: [Pages Router App](https://github.com/your-org/pages-r
 
 **For Production**: Enable **Vercel Deployment Protection** to restrict access. Only users with the protection password can access the interface.
 
-**Alternative**: Create an API route that stores the secret server-side and proxies requests (more complex).
+**For Production-Grade Apps**: This app is a demo. If this was to be used in a prod environment, for enhanced security, move the secret token to server-side by creating an API route that stores the secret in environment variables and proxies requests to the target endpoint. This prevents the secret from being exposed in the browser and provides better security posture.
 
 ## Deploy to Vercel
 
