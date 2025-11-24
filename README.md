@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Revalidation Interface - Manual ISR Trigger
 
-## Getting Started
+Next.js 16 App Router web UI for triggering on-demand ISR revalidation on remote Next.js applications. No command line needed - just fill a form and click.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
+cp .env.local.example .env.local  # Optional
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the app in your browser and fill in the form.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What It Does
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Provides a simple web interface to send revalidation requests to any Next.js app with a `/api/revalidate` endpoint. Enter the path, endpoint URL, and secret token - click submit.
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+Optional in `.env.local`:
+```
+NEXT_PUBLIC_DEFAULT_ENDPOINT=https://your-pages-router-app.vercel.app/api/revalidate
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This sets a default endpoint URL (can be overridden in the UI).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Usage
 
-## Deploy on Vercel
+1. **Path**: Route to revalidate (e.g., `/demo-page-1`, `/products/123`)
+2. **Endpoint**: Full API URL (e.g., `https://your-app.vercel.app/api/revalidate`)
+3. **Secret**: Token from target app's `REVALIDATE_SECRET` env var
+4. Click "Revalidate Page"
+5. Refresh the target page to see changes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Testing Locally
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If testing with a local Pages Router App on port 3001:
+
+```
+Path: /demo-page-1
+Endpoint: http://localhost:3001/api/revalidate
+Secret: [your-secret-from-pages-router-app/.env.local]
+```
+
+Reference implementation: [Pages Router App](https://github.com/your-org/pages-router-app)
+
+## Security
+
+⚠️ **Important**: This app sends the secret token from the browser (client-side).
+
+**For Production**: Enable **Vercel Deployment Protection** to restrict access. Only users with the protection password can access the interface.
+
+**Alternative**: Create an API route that stores the secret server-side and proxies requests (more complex).
+
+## Deploy to Vercel
+
+1. Push to GitHub
+2. Import to Vercel
+3. **Enable Deployment Protection** (Settings → Deployment Protection)
+4. Optional: Set `NEXT_PUBLIC_DEFAULT_ENDPOINT=https://your-target-app.vercel.app/api/revalidate`
+5. Deploy
+
+Share the deployment URL + protection password with content editors.
+
+## Use Cases
+
+**Local Development** (if target app runs locally):
+```
+Endpoint: http://localhost:3001/api/revalidate
+```
+
+**Staging**:
+```
+Endpoint: https://staging-app.vercel.app/api/revalidate
+```
+
+**Production**:
+```
+Endpoint: https://production-app.vercel.app/api/revalidate
+```
+
+Change the endpoint to target different environments without code changes.
+
+## Real-World Scenarios
+
+This interface is useful when:
+- You need a simple alternative to CMS PowerShell scripts
+- Content editors want self-service revalidation
+- You don't want to integrate deeply with your CMS
+- You need to test revalidation during development
+
+For automated revalidation, integrate your CMS directly with the target app's `/api/revalidate` endpoint using webhooks or scripts.
+
+## Target App Requirements
+
+The target Next.js app must have:
+- An `/api/revalidate` POST endpoint
+- Secret token validation
+- CORS headers for cross-origin requests (if testing locally)
+
+See the [Pages Router App](https://github.com/your-org/pages-router-app) for a reference implementation.
+
+## Troubleshooting
+
+**CORS errors**: Target API needs CORS headers. Shouldn't occur in production (same-origin or CORS configured).
+
+**"Invalid secret"**: Token doesn't match target app's `REVALIDATE_SECRET`. Check for typos.
+
+**Network error**: Verify endpoint URL is correct and target app is running.
+
+**No changes visible**: Hard refresh the target page (Cmd/Ctrl + Shift + R) after successful revalidation.
