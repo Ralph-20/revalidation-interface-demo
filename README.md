@@ -67,12 +67,7 @@ Share the deployment URL + protection password with content editors.
 
 **Local Development** (if target app runs locally):
 ```
-Endpoint: http://localhost:3001/api/revalidate
-```
-
-**Staging**:
-```
-Endpoint: https://staging-app.vercel.app/api/revalidate
+Endpoint: http://localhost:3000/api/revalidate
 ```
 
 **Production**:
@@ -98,8 +93,6 @@ The target Next.js app must have:
 - An `/api/revalidate` POST endpoint
 - Secret token validation
 - CORS headers for cross-origin requests (if testing locally)
-
-See the [Pages Router App](https://github.com/your-org/pages-router-app) for a reference implementation.
 
 ## Troubleshooting
 
