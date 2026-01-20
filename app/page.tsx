@@ -5,7 +5,7 @@ import { useState } from 'react';
 export default function Home() {
   const [path, setPath] = useState('/demo-page-1');
   const [endpoint, setEndpoint] = useState(
-    process.env.NEXT_PUBLIC_DEFAULT_ENDPOINT || 'https://page-router-revalidation-demo-app.vercel.app/api/revalidate'
+    process.env.NEXT_PUBLIC_DEFAULT_ENDPOINT || 'http://localhost:3001/api/revalidate'
   );
   const [secret, setSecret] = useState('');
   const [loading, setLoading] = useState(false);
@@ -129,7 +129,7 @@ export default function Home() {
                 id="endpoint"
                 value={endpoint}
                 onChange={(e) => setEndpoint(e.target.value)}
-                placeholder="https://page-router-revalidation-demo-app.vercel.app/api/revalidate"
+                placeholder="http://localhost:3001/api/revalidate"
                 required
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-gray-900"
               />
